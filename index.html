@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오감 만발 초콜릿 마음챙김 명상 | 장유도서관 겨울독서교실</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Gowun Batang & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-base: #FAF6F0;
+      --bg-glow: #F2E4D4;
+      --accent-primary: #C88A52;
+      --accent-secondary: #5C3D2E;
+      --text-main: #36261E;
+      --text-muted: #7A6356;
+      --card-bg: rgba(255, 252, 247, 0.86);
+    }
+
+    body.library-theme {
+      --bg-base: #F3F6F2;
+      --bg-glow: #DCE6DA;
+      --accent-primary: #6B8E78;
+      --accent-secondary: #3B5243;
+      --text-main: #25332A;
+      --text-muted: #5C6F62;
+      --card-bg: rgba(250, 253, 250, 0.88);
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 1.4s ease, color 1.2s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-kr {
+      font-family: 'Gowun Batang', serif;
+    }
+
+    /* Ambient Glowing Breathing Orb */
+    .orb-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.55;
+      transition: background 1.4s ease;
+      animation: breatheOrb 9s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 48vw;
+      height: 48vw;
+      top: -14vw;
+      right: -10vw;
+      background: var(--bg-glow);
+    }
+
+    .orb-2 {
+      width: 40vw;
+      height: 40vw;
+      bottom: -14vw;
+      left: -8vw;
+      background: var(--accent-primary);
+      opacity: 0.16;
+      animation-delay: -4.5s;
+    }
+
+    @keyframes breatheOrb {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.12) translateY(18px); }
+    }
+
+    /* Gentle floating animation for main icon */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-soft {
+      animation: floatSoft 5s ease-in-out infinite;
+    }
+
+    /* Breathing ring cue */
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.94); opacity: 0.35; }
+      50% { transform: scale(1.08); opacity: 0.75; }
+    }
+
+    .pulse-ring {
+      animation: pulseRing 6s ease-in-out infinite;
+    }
+
+    /* Ambient floating sparkles */
+    .particle {
+      position: fixed;
+      border-radius: 9999px;
+      background: var(--accent-primary);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: riseParticle linear infinite;
+    }
+
+    @keyframes riseParticle {
+      0% { transform: translateY(105vh) scale(0.6); opacity: 0; }
+      20% { opacity: 0.28; }
+      80% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    /* Smooth card transitions */
+    .step-enter {
+      animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(92, 61, 46, 0.1);
+      transition: background 1.2s ease, border-color 1.2s ease;
+    }
+
+    body.library-theme .glass-card {
+      border-color: rgba(59, 82, 67, 0.14);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(92, 61, 46, 0.2); border-radius: 9999px; }
+
+    /* Range slider styling */
+    input[type="range"] {
+      accent-color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between selection:bg-amber-200 selection:text-amber-950">
+
+  <!-- Ambient Background Orbs -->
+  <div class="orb-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- Top Header & Audio Controls -->
+  <header class="relative z-20 w-full px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div id="header-badge" class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm transition-colors duration-700" style="background-color: var(--accent-primary); color: #fff;">
+        <svg id="header-icon" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold tracking-tight">오감 만발 초콜릿 마음챙김 명상</h1>
+        <p class="text-xs opacity-70">장유도서관 겨울독서교실 1일 차 · 천천히 멋지게!</p>
+      </div>
+    </div>
+
+    <!-- Controls Group -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+      <!-- Music Toggle & Volume -->
+      <div class="glass-card rounded-full px-3 py-1.5 flex items-center gap-2 shadow-sm">
+        <button id="music-toggle" type="button" class="text-xs sm:text-sm font-medium flex items-center gap-1.5 px-2 py-1 rounded-full hover:bg-black/5 transition" title="명상 음악 켜기/끄기">
+          <span id="music-icon">🎵</span>
+          <span id="music-label">음악 꺼짐</span>
+        </button>
+        <input id="music-volume" type="range" min="0" max="1" step="0.05" value="0.35" class="w-16 sm:w-20 h-1.5 cursor-pointer" title="배경음악 음량" />
+      </div>
+
+      <!-- TTS Voice Narration Toggle -->
+      <button id="tts-toggle" type="button" class="glass-card rounded-full px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center gap-1.5 shadow-sm hover:bg-black/5 transition" title="현재 단계 멘트 음성 재생/정지">
+        <span id="tts-icon">🗣️</span>
+        <span id="tts-label">멘트 읽기</span>
+      </button>
+
+      <!-- Auto-Play TTS Switch -->
+      <label class="glass-card rounded-full px-3 py-2 text-xs sm:text-sm flex items-center gap-2 shadow-sm cursor-pointer select-none" title="다음 단계로 넘어갈 때 자동으로 멘트를 읽어줍니다">
+        <input id="auto-tts" type="checkbox" class="rounded accent-amber-700 w-3.5 h-3.5" />
+        <span class="hidden sm:inline opacity-85">자동 음성</span>
+        <span class="sm:hidden opacity-85">자동</span>
+      </label>
+
+      <!-- Fullscreen Toggle -->
+      <button id="fullscreen-btn" type="button" class="glass-card rounded-full p-2.5 shadow-sm hover:bg-black/5 transition" title="전체 화면 전환 (프로젝터 수업용)">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-8 py-4 sm:py-6">
+    <div id="stage-card" class="glass-card w-full rounded-[2rem] sm:rounded-[2.5rem] shadow-xl p-6 sm:p-10 md:p-12 text-center step-enter">
+      <!-- Dynamic Content Rendered by JS -->
+    </div>
+  </main>
+
+  <!-- Bottom Progress & Navigation Bar -->
+  <footer id="nav-footer" class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-8 pb-5 sm:pb-7 pt-2">
+    <div class="glass-card rounded-full px-3 sm:px-5 py-2.5 sm:py-3 shadow-lg flex items-center justify-between gap-2 sm:gap-4">
+      <button id="prev-btn" type="button" class="px-4 sm:px-6 py-2.5 rounded-full text-sm font-medium transition disabled:opacity-30 disabled:cursor-not-allowed hover:bg-black/5 flex items-center gap-1">
+        <span>←</span>
+        <span class="hidden sm:inline">이전</span>
+      </button>
+
+      <!-- Progress Dots & Step Counter -->
+      <div class="flex flex-col items-center gap-1.5 flex-1">
+        <div id="progress-dots" class="flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap"></div>
+        <div id="step-counter" class="text-[11px] sm:text-xs font-medium opacity-70 tracking-wide">시작 화면</div>
+      </div>
+
+      <button id="next-btn" type="button" class="px-5 sm:px-7 py-2.5 rounded-full text-sm font-bold text-white shadow-md transition hover:opacity-95 active:scale-95 flex items-center gap-1" style="background-color: var(--accent-secondary);">
+        <span id="next-label">다음</span>
+        <span>→</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Subtle Message Toast (No alert()) -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium text-white shadow-lg opacity-0 pointer-events-none transition-opacity duration-300" style="background-color: var(--accent-secondary);"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 수업 시나리오 데이터 (0단계 시작 ~ 9단계 나의 인생책)
+    // =========================================================================
+    const STEPS = [
+      {
+        id: 0,
+        badge: "장유도서관 겨울독서교실 1일 차",
+        shortLabel: "시작",
+        title: "천천히 멋지게!\n초콜릿 마음챙김 여행",
+        subtitle: "눈, 손, 코, 입술, 혀의 감각을 깨우고\n내 마음속 도서관 문을 열어볼까요?",
+        emoji: "🍫",
+        isWelcome: true,
+        isLibrary: false,
+        checklist: [
+          "얇은 가나초콜릿 1개를 앞에 놓아 주세요.",
+          "선생님의 안내 전까지는 뜯지 않고 기다려요.",
+          "편안하게 허리를 펴고 숨을 천천히 쉬어 봅니다."
+        ],
+        script: "자, 우리 친구들. 오늘 우리는 아주 특별한 마음챙김 놀이를 해볼 거예요. 선생님의 목소리에 귀를 기울이며 오직 내 몸의 감각에만 천천히 집중해 봅시다."
+      },
+      {
+        id: 1,
+        badge: "1단계 · 시각과 촉각",
+        shortLabel: "포장지",
+        title: "포장지 바라보고 느끼기",
+        emoji: "👀✋",
+        isLibrary: false,
+        cue: "아직 뜯지 말고 두 손으로 가만히 잡아 보세요.",
+        script: "앞에 놓인 초콜릿을 아직 뜯지 말고, 두 손으로 가만히 잡아볼까요? 포장지 겉면의 매끄럽거나 오돌도돌한 촉감이 손끝에 어떻게 닿는지 느껴보세요. 초콜릿을 바라보며 지금 내 머릿속에 어떤 생각이 스쳐 지나가는지 가만히 알아차려 봅니다."
+      },
+      {
+        id: 2,
+        badge: "2단계 · 촉각과 청각",
+        shortLabel: "호일",
+        title: "포장지 벗기기와 금속 호일",
+        emoji: "✨",
+        isLibrary: false,
+        cue: "바스락거리는 소리와 차가운 촉감에 집중해 보세요.",
+        script: "종이 포장지를 아주 천천히 벗겨보겠습니다. 안에 있는 반짝이는 금속 포장지도 손가락으로 만져볼까요? 차가운 촉감과 바스락거리는 소리를 느껴보세요. 이제 윗부분만 살짝 뜯어 초콜릿 한 조각을 손에 쥐어봅니다."
+      },
+      {
+        id: 3,
+        badge: "3단계 · 관찰과 후각",
+        shortLabel: "향기",
+        title: "한 조각 바라보기 & 향 맡기",
+        emoji: "👃",
+        isLibrary: false,
+        cue: "눈앞에서 살핀 뒤, 코끝으로 킁킁 향기를 맡아보세요.",
+        script: "초콜릿 한 조각을 눈앞에 들어올려 앞뒤로 천천히 바라보세요. 두 손가락 사이에서 느껴지는 단단함과 온도를 느낍니다. 이제 천천히 코로 가져가 킁킁 향을 맡아볼까요? 달콤하고 진한 향을 맡으니 '입안에 넣고 싶다'는 생각이 올라오죠? 그 마음을 그냥 알아차려 봅니다."
+      },
+      {
+        id: 4,
+        badge: "4단계 · 입술의 감각",
+        shortLabel: "입술",
+        title: "입술에 살짝 대보기",
+        emoji: "🫧",
+        isLibrary: false,
+        cue: "아직 먹는 거 아니에요! 입술에 닿는 느낌만 알아차려요.",
+        script: "이제 이 초콜릿 조각을 입술로만 살짝 대봅니다. 아직 먹는 거 아니에요! 입술에 닿는 초콜릿의 서늘하고 부드러운 느낌을 고스란히 느껴보세요."
+      },
+      {
+        id: 5,
+        badge: "5단계 · 미각 (첫 번째)",
+        shortLabel: "첫 한 입",
+        title: "첫 번째 한 입 · 녹여 먹기",
+        emoji: "🫠",
+        isLibrary: false,
+        hasTimer: true,
+        timerSeconds: 30,
+        cue: "씹지 않고 혀와 입천장 사이에서 사르르 녹여보세요.",
+        script: "앞니로 초콜릿을 톡 베어 물어 첫 번째 입을 먹어봅니다. 넣자마자 씹거나 삼키지 말고, 혀와 입천장 사이에 가만히 올려두세요. 사르르 녹아내리며 어떤 맛이 퍼지는지, 내 혀는 어떤 느낌을 받는지 온전히 느껴봅니다."
+      },
+      {
+        id: 6,
+        badge: "6단계 · 미각 (두 번째)",
+        shortLabel: "두 번째 입",
+        title: "두 번째 한 입 · 다시 바라보기",
+        emoji: "🤎",
+        isLibrary: false,
+        cue: "처음 보았을 때와 내 마음이 어떻게 달라졌나요?",
+        script: "첫 번째 조각이 녹아 사라졌다면, 남은 초콜릿 조각을 다시 바라봅니다. 아까 처음 봤을 때와 마음이나 생각이 어떻게 달라졌나요? 다시 향을 맡고 입술에 대어본 뒤, 두 번째 한 입을 먹어봅니다. 혀의 어느 부분으로 달콤함을 느끼고 있는지 오롯이 집중해 봅니다."
+      },
+      {
+        id: 7,
+        badge: "7단계 · 미각 (세 번째)",
+        shortLabel: "마지막 입",
+        title: "세 번째 한 입 · 마지막 음미",
+        emoji: "🌿",
+        isLibrary: false,
+        cue: "사라지는 마지막 순간까지 느끼고, 숨을 편안히 내쉽니다.",
+        script: "남은 마지막 초콜릿 조각을 바라보고, 촉감과 향을 느낀 뒤 입안에 쏙 넣어봅니다. 맛과 향이 마지막까지 진하게 퍼져 나갈 때 어떤 느낌이 드나요? 목구멍 안으로 부드럽게 넘어가며 사라지는 마지막 순간까지 온전히 알아차려 봅니다. 편안하게 숨을 푹 내쉬어 볼까요? (하~)"
+      },
+      {
+        id: 8,
+        badge: "8단계 · 도서관과 책",
+        shortLabel: "도서관",
+        title: "만약 어느 날 아침,\n도서관의 모든 책이 싹 사라진다면?",
+        emoji: "🏛️",
+        isLibrary: true,
+        isReflective: true,
+        cue: "텅 빈 책꽂이를 상상하며 책의 소중함을 떠올려 보세요.",
+        script: "우리가 초콜릿 하나를 온 마음으로 느껴본 것처럼, 우리가 매일 만나는 책장을 넘길 때도 마찬가지예요. 도서관 책꽂이가 텅 비고 모든 이야기와 지식이 하얗게 지워져 버린다면 어떨까요? 평소에 무심코 지나치던 이 도서관과 책들이 사실은 얼마나 소중한 보물인지 새로운 눈으로 발견해 봅시다."
+      },
+      {
+        id: 9,
+        badge: "9단계 · 나의 인생책",
+        shortLabel: "인생책",
+        title: "내가 인생에서 가장 좋아하는 책",
+        emoji: "📖💚",
+        isLibrary: true,
+        isFinal: true,
+        cue: "가슴속에 깊이 남아 있는 나의 보물 같은 책 이야기를 준비해 볼까요?",
+        script: "오늘 우리는 이 멋진 장유도서관에서 나와 가장 깊은 이야기를 나눌 특별한 친구, '나의 인생책'을 한 권씩 데리고 왔어요. 초콜릿을 천천히 음미했던 것처럼, 이 책은 언제 어떤 마음으로 나에게 왔나요? 어떤 장면이 내 마음을 가장 쿵 하고 울렸나요? 오늘 우리 가슴속에 가장 깊이 남아 있는 나만의 인생책 이야기를 나누어 봅시다.",
+        nextActivity: "다음 여행: 《책이란》 그림책 & 까만놀이 하브루타로 출발!"
+      }
+    ];
+
+    // =========================================================================
+    // 2. 상태 관리
+    // =========================================================================
+    let currentStep = 0;
+    let isMusicPlaying = false;
+    let isSpeaking = false;
+    let timerInterval = null;
+    let timerRemaining = 30;
+    let timerRunning = false;
+
+    // Web Audio API 변수
+    let audioCtx = null;
+    let masterGain = null;
+    let padInterval = null;
+    const warmChords = [
+      [174.61, 220.00, 261.63, 329.63], // Fmaj7
+      [196.00, 246.94, 293.66, 392.00], // G6
+      [164.81, 196.00, 246.94, 293.66], // Em7
+      [130.81, 164.81, 196.00, 246.94]  // Cmaj7
+    ];
+    let chordIndex = 0;
+
+    // DOM Elements
+    const stageCard = document.getElementById('stage-card');
+    const progressDots = document.getElementById('progress-dots');
+    const stepCounter = document.getElementById('step-counter');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const nextLabel = document.getElementById('next-label');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicLabel = document.getElementById('music-label');
+    const musicIcon = document.getElementById('music-icon');
+    const musicVolume = document.getElementById('music-volume');
+    const ttsToggle = document.getElementById('tts-toggle');
+    const ttsLabel = document.getElementById('tts-label');
+    const ttsIcon = document.getElementById('tts-icon');
+    const autoTtsCheckbox = document.getElementById('auto-tts');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const toastEl = document.getElementById('toast');
+
+    // =========================================================================
+    // 3. Web Audio API - 따뜻한 명상 음악 & 싱잉볼 종소리 합성
+    // =========================================================================
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = parseFloat(musicVolume.value);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playPadChord() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+      const chord = warmChords[chordIndex % warmChords.length];
+      chordIndex++;
+
+      chord.forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(650, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.08, now + 2.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 8.5);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 8.8);
+      });
+    }
+
+    function playSingingBowlChime(isLibraryShift = false) {
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const baseFreq = isLibraryShift ? 528 : 432; // 따뜻한 432Hz / 도서관 528Hz
+        const harmonics = [1, 2.02, 2.98];
+
+        harmonics.forEach((mult, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq * mult, now);
+
+          const peak = idx === 0 ? 0.12 : 0.035;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2 - idx * 0.7);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now);
+          osc.stop(now + 4.5);
+        });
+      } catch (e) {
+        // 오디오 미지원 환경 안전 처리
+      }
+    }
+
+    function toggleMusic(forceState = null) {
+      initAudio();
+      const targetState = forceState !== null ? forceState : !isMusicPlaying;
+      isMusicPlaying = targetState;
+
+      if (isMusicPlaying) {
+        musicLabel.textContent = "음악 재생 중";
+        musicIcon.textContent = "🎶";
+        playPadChord();
+        if (padInterval) clearInterval(padInterval);
+        padInterval = setInterval(playPadChord, 6800);
+        showToast("잔잔한 명상 음악이 시작되었습니다.");
+      } else {
+        musicLabel.textContent = "음악 꺼짐";
+        musicIcon.textContent = "🎵";
+        if (padInterval) {
+          clearInterval(padInterval);
+          padInterval = null;
+        }
+      }
+    }
+
+    musicVolume.addEventListener('input', (e) => {
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(parseFloat(e.target.value), audioCtx.currentTime, 0.1);
+      }
+    });
+
+    musicToggle.addEventListener('click', () => toggleMusic());
+
+    // =========================================================================
+    // 4. Web Speech API - 한국어 음성 멘트 안내 (TTS)
+    // =========================================================================
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      ttsLabel.textContent = "멘트 읽기";
+      ttsIcon.textContent = "🗣️";
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("이 브라우저는 음성 읽기를 지원하지 않습니다.");
+        return;
+      }
+      stopSpeech();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = 0.85; // 차분하고 느린 명상 속도
+      utter.pitch = 0.98;
+
+      const voices = window.speechSynthesis.getVoices();
+      const koVoice = voices.find(v => v.lang.includes('ko'));
+      if (koVoice) utter.voice = koVoice;
+
+      utter.onstart = () => {
+        isSpeaking = true;
+        ttsLabel.textContent = "음성 정지";
+        ttsIcon.textContent = "⏹️";
+      };
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    ttsToggle.addEventListener('click', () => {
+      if (isSpeaking) {
+        stopSpeech();
+      } else {
+        speakText(STEPS[currentStep].script);
+      }
+    });
+
+    // =========================================================================
+    // 5. 첫 번째 한 입 30초 음미 타이머
+    // =========================================================================
+    function clearSavorTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerRunning = false;
+    }
+
+    function setupTimerEvents(duration) {
+      timerRemaining = duration;
+      const startBtn = document.getElementById('timer-start-btn');
+      const resetBtn = document.getElementById('timer-reset-btn');
+      const timeText = document.getElementById('timer-text');
+      const ringProgress = document.getElementById('timer-ring');
+      const circumference = 2 * Math.PI * 36;
+
+      function updateRing() {
+        if (!timeText || !ringProgress) return;
+        timeText.textContent = `${timerRemaining}초`;
+        const offset = circumference * (1 - timerRemaining / duration);
+        ringProgress.style.strokeDashoffset = offset;
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          if (timerRunning) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            startBtn.textContent = "계속하기";
+          } else {
+            if (timerRemaining <= 0) timerRemaining = duration;
+            timerRunning = true;
+            startBtn.textContent = "잠시 멈춤";
+            timerInterval = setInterval(() => {
+              timerRemaining--;
+              updateRing();
+              if (timerRemaining <= 0) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                startBtn.textContent = "다시 시작";
+                playSingingBowlChime(false);
+                showToast("잘했어요! 이제 다음 단계로 넘어가 볼까요?");
+              }
+            }, 1000);
+          }
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          clearSavorTimer();
+          timerRemaining = duration;
+          updateRing();
+          if (startBtn) startBtn.textContent = "타이머 시작";
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. 화면 렌더링
+    // =========================================================================
+    function renderDots() {
+      progressDots.innerHTML = '';
+      STEPS.forEach((step, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.title = `${idx === 0 ? '시작 화면' : idx + '단계: ' + step.shortLabel}`;
+        const isActive = idx === currentStep;
+        const isDone = idx < currentStep;
+        dot.className = `rounded-full transition-all duration-300 ${
+          isActive
+            ? 'w-6 sm:w-7 h-2.5 sm:h-3 shadow-sm'
+            : isDone
+            ? 'w-2.5 sm:w-3 h-2.5 sm:h-3 opacity-60 hover:opacity-100'
+            : 'w-2.5 sm:w-3 h-2.5 sm:h-3 opacity-25 hover:opacity-60'
+        }`;
+        dot.style.backgroundColor = isActive || isDone ? 'var(--accent-primary)' : 'var(--text-main)';
+        dot.addEventListener('click', () => goToStep(idx));
+        progressDots.appendChild(dot);
+      });
+    }
+
+    function renderStep(index) {
+      clearSavorTimer();
+      stopSpeech();
+      const step = STEPS[index];
+
+      // 테마 전환 (8~9단계: 따뜻한 도서관 세이지 그린)
+      if (step.isLibrary) {
+        document.body.classList.add('library-theme');
+      } else {
+        document.body.classList.remove('library-theme');
+      }
+
+      // 카드 애니메이션 재시작
+      stageCard.classList.remove('step-enter');
+      void stageCard.offsetWidth;
+      stageCard.classList.add('step-enter');
+
+      if (step.isWelcome) {
+        stageCard.innerHTML = `
+          <div class="flex flex-col items-center">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6 tracking-wide" style="background: rgba(200,138,82,0.14); color: var(--accent-secondary);">
+              ${step.badge}
+            </span>
+            <div class="relative mb-6 flex items-center justify-center">
+              <div class="absolute w-28 h-28 sm:w-36 sm:h-36 rounded-full pulse-ring" style="background: var(--bg-glow);"></div>
+              <div class="relative text-6xl sm:text-7xl float-soft select-none">${step.emoji}</div>
+            </div>
+            <h2 class="font-serif-kr text-3xl sm:text-5xl font-bold leading-snug mb-4 whitespace-pre-line">
+              ${step.title}
+            </h2>
+            <p class="text-base sm:text-xl opacity-80 leading-relaxed max-w-2xl mb-8 whitespace-pre-line">
+              ${step.subtitle}
+            </p>
+            <div class="w-full max-w-lg rounded-3xl p-5 sm:p-6 mb-8 text-left space-y-2.5" style="background: rgba(255,255,255,0.65); border: 1px solid rgba(92,61,46,0.08);">
+              ${step.checklist.map(item => `
+                <div class="flex items-start gap-2.5 text-sm sm:text-base">
+                  <span class="mt-0.5 text-amber-700 font-bold">✓</span>
+                  <span class="opacity-90">${item}</span>
+                </div>
+              `).join('')}
+            </div>
+            <button id="start-meditation-btn" type="button" class="px-9 sm:px-11 py-4 rounded-full text-base sm:text-lg font-bold text-white shadow-lg transition hover:opacity-95 hover:-translate-y-0.5 active:scale-95" style="background-color: var(--accent-secondary);">
+              명상 시작하기 ✨
+            </button>
+          </div>
+        `;
+        document.getElementById('start-meditation-btn').addEventListener('click', () => {
+          toggleMusic(true);
+          goToStep(1);
+        });
+      } else {
+        const timerBlock = step.hasTimer ? `
+          <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4 p-4 rounded-3xl max-w-md mx-auto" style="background: rgba(255,255,255,0.6); border: 1px solid rgba(92,61,46,0.1);">
+            <div class="relative w-20 h-20 flex items-center justify-center">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="36" fill="none" stroke="rgba(92,61,46,0.12)" stroke-width="5"></circle>
+                <circle id="timer-ring" cx="40" cy="40" r="36" fill="none" stroke="var(--accent-primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${2 * Math.PI * 36}" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.9s linear;"></circle>
+              </svg>
+              <span id="timer-text" class="absolute text-sm font-bold">${step.timerSeconds}초</span>
+            </div>
+            <div class="flex flex-col items-center sm:items-start gap-2">
+              <p class="text-xs sm:text-sm font-medium opacity-80">천천히 음미하는 시간</p>
+              <div class="flex items-center gap-2">
+                <button id="timer-start-btn" type="button" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white transition hover:opacity-90" style="background-color: var(--accent-primary);">타이머 시작</button>
+                <button id="timer-reset-btn" type="button" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium border border-black/10 hover:bg-black/5 transition">초기화</button>
+              </div>
+            </div>
+          </div>
+        ` : '';
+
+        const finalBlock = step.isFinal ? `
+          <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-bold shadow-sm" style="background-color: rgba(107, 142, 120, 0.16); color: var(--accent-secondary);">
+            <span>📚</span>
+            <span>${step.nextActivity}</span>
+          </div>
+        ` : '';
+
+        stageCard.innerHTML = `
+          <div class="flex flex-col items-center">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5 tracking-wide transition-colors duration-700" style="background: ${step.isLibrary ? 'rgba(107,142,120,0.16)' : 'rgba(200,138,82,0.15)'}; color: var(--accent-secondary);">
+              ${step.badge}
+            </span>
+
+            <div class="relative mb-5 flex items-center justify-center">
+              <div class="absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full pulse-ring" style="background: var(--bg-glow);"></div>
+              <div class="relative text-5xl sm:text-6xl float-soft select-none">${step.emoji}</div>
+            </div>
+
+            <h2 class="font-serif-kr text-2xl sm:text-4xl font-bold leading-snug mb-5 whitespace-pre-line ${step.isReflective ? 'max-w-2xl' : ''}">
+              ${step.title}
+            </h2>
+
+            <div class="max-w-3xl w-full rounded-3xl px-6 sm:px-10 py-6 sm:py-8 mb-5 shadow-inner" style="background: rgba(255,255,255,0.62); border: 1px solid rgba(92,61,46,0.08);">
+              <p class="font-serif-kr text-lg sm:text-2xl leading-relaxed sm:leading-[1.8] opacity-95">
+                “${step.script}”
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-base font-medium opacity-75 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full inline-block" style="background-color: var(--accent-primary);"></span>
+              <span>${step.cue}</span>
+            </p>
+
+            ${timerBlock}
+            ${finalBlock}
+          </div>
+        `;
+
+        if (step.hasTimer) {
+          setupTimerEvents(step.timerSeconds);
+        }
+      }
+
+      // 하단 네비게이션 업데이트
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === STEPS.length - 1;
+      nextLabel.textContent = index === 0 ? "시작" : index === STEPS.length - 1 ? "완료" : "다음";
+      stepCounter.textContent = index === 0 ? "시작 화면" : `${index} / ${STEPS.length - 1} 단계 · ${step.shortLabel}`;
+      renderDots();
+
+      // 자동 TTS 옵션이 켜져 있고 시작 화면이 아니면 자동으로 읽어주기
+      if (autoTtsCheckbox.checked && index > 0) {
+        setTimeout(() => speakText(step.script), 450);
+      }
+    }
+
+    function goToStep(index) {
+      if (index < 0 || index >= STEPS.length || index === currentStep) return;
+      currentStep = index;
+      playSingingBowlChime(STEPS[index].isLibrary);
+      renderStep(currentStep);
+    }
+
+    prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+    nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+    // 키보드 화살표 및 무선 프리젠터 지원
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (currentStep === 0 && !isMusicPlaying) toggleMusic(true);
+        goToStep(currentStep + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goToStep(currentStep - 1);
+      }
+    });
+
+    // 전체 화면 토글
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast("전체 화면 전환이 제한된 환경입니다.");
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Toast 알림 함수
+    let toastTimeout = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      toastEl.classList.add('opacity-100');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('opacity-100');
+        toastEl.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // 배경 반짝이 먼지 입자 생성
+    function createParticles() {
+      const container = document.getElementById('particles-container');
+      const count = 18;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        const size = Math.random() * 6 + 3;
+        el.style.width = `${size}px`;
+        el.style.height = `${size}px`;
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDuration = `${Math.random() * 16 + 14}s`;
+        el.style.animationDelay = `${Math.random() * -20}s`;
+        container.appendChild(el);
+      }
+    }
+
+    // 초기화
+    window.addEventListener('load', () => {
+      createParticles();
+      renderStep(0);
+    });
+  </script>
+</body>
+</html>
